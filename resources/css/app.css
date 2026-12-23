@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@source '../views';
+@source '../../app/Filament';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+:root {
+    --primary: #0d1230;
+    --secondary: #2a3177;
+    --blue-medium: #275297;
+    --blue-light: #a0b6da;
+    --accent: #ffc928;
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --text-primary: #171c35;
+    --text-secondary: #667085;
+    --border: #e1e5ef;
+    --primary-hover: #20265d;
+    --soft-blue: #eaf0fa;
+}
+
+@theme inline {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-jesal-950: var(--primary);
+    --color-jesal-800: var(--secondary);
+    --color-jesal-700: var(--blue-medium);
+    --color-jesal-200: var(--blue-light);
+    --color-jesal-hover: var(--primary-hover);
+    --color-copper: var(--accent);
+    --color-primary-hover: var(--primary-hover);
+    --color-blue-medium: var(--blue-medium);
+    --color-blue-light: var(--blue-light);
+    --color-background: var(--background);
+    --color-surface: var(--surface);
+    --color-text-primary: var(--text-primary);
+    --color-text-secondary: var(--text-secondary);
+    --color-border: var(--border);
+    --color-soft-blue: var(--soft-blue);
+    --color-slate-50: var(--background);
+    --color-slate-100: var(--soft-blue);
+    --color-slate-200: var(--border);
+    --color-slate-300: var(--blue-light);
+    --color-slate-500: var(--text-secondary);
+    --color-slate-600: var(--text-secondary);
+    --color-slate-700: var(--text-primary);
+    --color-slate-900: var(--text-primary);
+    --color-blue-100: var(--blue-light);
+    --color-blue-200: var(--soft-blue);
+    --color-amber-50: #f8f3ef;
+    --color-amber-100: #efe3d8;
+    --color-amber-200: #e3cebc;
+    --color-amber-300: #d5a67c;
+    --color-amber-400: var(--accent);
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.dropdown-panel {
+    display: none;
+}
+
+details[open] > .dropdown-panel {
+    display: block;
+}
+
+details[open] > summary svg {
+    transform: rotate(180deg);
+}
