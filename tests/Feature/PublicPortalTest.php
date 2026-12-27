@@ -107,6 +107,52 @@ class PublicPortalTest extends TestCase
         ], $announcement->fresh()->images);
     }
 
+    public function test_published_announcement_renders_editable_content_blocks(): void
+    {
+        $announcement = Announcement::create([
+            'title' => 'Convocatoria con bloques',
+            'slug' => 'convocatoria-con-bloques',
+            'category' => 'convocatoria',
+            'content_blocks' => [
+                [
+                    'type' => 'text',
+                    'data' => [
+                        'heading' => 'Información importante',
+                        'content' => '<p>Inscripciones disponibles para el nuevo ciclo.</p>',
+                    ],
+                ],
+                [
+                    'type' => 'document',
+                    'data' => [
+                        'title' => 'Cronograma',
+                        'description' => 'Fechas del ciclo',
+                        'file' => 'content-blocks/documents/cronograma.pdf',
+                    ],
+                ],
+                [
+                    'type' => 'faq',
+                    'data' => [
+                        'title' => 'Preguntas frecuentes',
+                        'items' => [
+                            [
+                                'question' => '¿Dónde puedo inscribirme?',
+                                'answer' => 'En la institución o mediante WhatsApp.',
+                            ],
+                        ],
+                    ],
+                ],
+            ],
+            'is_published' => true,
+        ]);
+
+        $this->get(route('public.announcements.show', ['slug' => $announcement->slug]))
+            ->assertOk()
+            ->assertSee('Información importante')
+            ->assertSee('Inscripciones disponibles para el nuevo ciclo.')
+            ->assertSee('Cronograma')
+            ->assertSee('¿Dónde puedo inscribirme?');
+    }
+
     public function test_navigation_contains_all_requested_menu_sections(): void
     {
         Artisan::call('db:seed');

@@ -23,7 +23,13 @@ class ContentPageResource extends Resource
 
     protected static ?string $navigationLabel = 'Páginas institucionales';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido del sitio';
+    protected static string|UnitEnum|null $navigationGroup = 'Sitio web';
+
+    protected static ?int $navigationSort = 20;
+
+    protected static ?string $modelLabel = 'página';
+
+    protected static ?string $pluralModelLabel = 'Páginas institucionales';
 
     public static function form(Schema $schema): Schema
     {

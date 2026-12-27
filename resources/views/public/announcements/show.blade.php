@@ -105,6 +105,7 @@
                 </button>
             @endif
             <p class="whitespace-pre-line text-lg leading-8 text-slate-700">{{ $announcement->body }}</p>
+            <x-public.content-blocks :blocks="$announcement->content_blocks ?? []" />
         </div>
     </article>
 

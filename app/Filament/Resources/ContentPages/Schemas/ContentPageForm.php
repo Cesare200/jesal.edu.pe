@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\ContentPages\Schemas;
 
+use App\Filament\ContentBuilder;
 use App\Models\ContentPage;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\Select;
@@ -60,6 +61,7 @@ class ContentPageForm
                     ->label('Contenido')
                     ->rows(12)
                     ->columnSpanFull(),
+                ContentBuilder::make(),
                 FileUpload::make('attachment')
                     ->label('Imagen o documento')
                     ->disk('public')

@@ -35,6 +35,7 @@ class ContentPage extends Model
         'show_in_menu',
         'excerpt',
         'body',
+        'content_blocks',
         'attachment',
         'meta_title',
         'meta_description',
@@ -46,6 +47,7 @@ class ContentPage extends Model
         return [
             'is_published' => 'boolean',
             'show_in_menu' => 'boolean',
+            'content_blocks' => 'array',
         ];
     }
 }

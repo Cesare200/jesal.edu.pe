@@ -25,7 +25,9 @@ class StudentAchievementResource extends Resource
 
     protected static ?string $navigationLabel = 'Logros estudiantiles';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido del sitio';
+    protected static string|UnitEnum|null $navigationGroup = 'Sitio web';
+
+    protected static ?int $navigationSort = 30;
 
     protected static ?string $modelLabel = 'logro estudiantil';
 

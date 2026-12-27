@@ -2,6 +2,7 @@
 
 namespace App\Filament\Resources\Announcements\Schemas;
 
+use App\Filament\ContentBuilder;
 use App\Models\Announcement;
 use Filament\Forms\Components\DateTimePicker;
 use Filament\Forms\Components\FileUpload;
@@ -41,6 +42,7 @@ class AnnouncementForm
                     ->label('Contenido')
                     ->rows(10)
                     ->columnSpanFull(),
+                ContentBuilder::make(),
                 FileUpload::make('cover_image')
                     ->label('Imagen de portada')
                     ->image()

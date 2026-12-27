@@ -32,6 +32,7 @@
             </div>
         @else
             <p class="whitespace-pre-line text-lg leading-8 text-slate-700">{{ $page->body }}</p>
+            <x-public.content-blocks :blocks="$page->content_blocks ?? []" />
             @if ($page->attachment)
                 <a class="mt-8 inline-flex rounded-full bg-jesal-950 px-5 py-3 font-bold text-white hover:bg-primary-hover" href="{{ asset('storage/' . $page->attachment) }}" target="_blank" rel="noopener noreferrer">Abrir archivo adjunto</a>
             @endif

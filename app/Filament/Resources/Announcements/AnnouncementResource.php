@@ -23,7 +23,13 @@ class AnnouncementResource extends Resource
 
     protected static ?string $navigationLabel = 'Publicaciones';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Contenido del sitio';
+    protected static string|UnitEnum|null $navigationGroup = 'Sitio web';
+
+    protected static ?int $navigationSort = 10;
+
+    protected static ?string $modelLabel = 'publicación';
+
+    protected static ?string $pluralModelLabel = 'Publicaciones';
 
     public static function form(Schema $schema): Schema
     {

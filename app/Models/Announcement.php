@@ -20,6 +20,7 @@ class Announcement extends Model
         'category',
         'excerpt',
         'body',
+        'content_blocks',
         'cover_image',
         'images',
         'is_featured',
@@ -36,6 +37,7 @@ class Announcement extends Model
             'is_published' => 'boolean',
             'published_at' => 'datetime',
             'images' => 'array',
+            'content_blocks' => 'array',
         ];
     }
 }

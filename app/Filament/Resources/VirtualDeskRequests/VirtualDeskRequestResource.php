@@ -24,7 +24,9 @@ class VirtualDeskRequestResource extends Resource
 
     protected static ?string $navigationLabel = 'Mesa de partes';
 
-    protected static string|UnitEnum|null $navigationGroup = 'Entorno virtual';
+    protected static string|UnitEnum|null $navigationGroup = 'Atención institucional';
+
+    protected static ?int $navigationSort = 40;
 
     protected static ?string $modelLabel = 'expediente';
 
