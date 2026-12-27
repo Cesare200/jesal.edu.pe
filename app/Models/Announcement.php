@@ -21,6 +21,7 @@ class Announcement extends Model
         'excerpt',
         'body',
         'cover_image',
+        'images',
         'is_featured',
         'is_published',
         'published_at',
@@ -34,6 +35,7 @@ class Announcement extends Model
             'is_featured' => 'boolean',
             'is_published' => 'boolean',
             'published_at' => 'datetime',
+            'images' => 'array',
         ];
     }
 }

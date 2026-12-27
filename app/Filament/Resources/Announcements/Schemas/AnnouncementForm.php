@@ -49,6 +49,17 @@ class AnnouncementForm
                     ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
                     ->maxSize(5120)
                     ->columnSpanFull(),
+                FileUpload::make('images')
+                    ->label('Galería de imágenes')
+                    ->image()
+                    ->multiple()
+                    ->reorderable()
+                    ->disk('public')
+                    ->directory('announcements/gallery')
+                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                    ->maxSize(5120)
+                    ->maxFiles(10)
+                    ->columnSpanFull(),
                 DateTimePicker::make('published_at')
                     ->label('Fecha de publicación'),
                 Toggle::make('is_featured')

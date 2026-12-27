@@ -79,6 +79,31 @@ class PublicPortalTest extends TestCase
             ->assertSee('Celebramos el esfuerzo de nuestra comunidad.');
     }
 
+    public function test_published_announcement_renders_its_image_gallery(): void
+    {
+        $announcement = Announcement::create([
+            'title' => 'Ciclo de verano',
+            'slug' => 'ciclo-de-verano',
+            'category' => 'convocatoria',
+            'cover_image' => 'announcements/portada.webp',
+            'images' => [
+                'announcements/gallery/actividad-1.webp',
+                'announcements/gallery/actividad-2.webp',
+            ],
+            'is_published' => true,
+        ]);
+
+        $this->get(route('public.announcements.show', ['slug' => $announcement->slug]))
+            ->assertOk()
+            ->assertSee(asset('storage/announcements/gallery/actividad-1.webp'), false)
+            ->assertSee(asset('storage/announcements/gallery/actividad-2.webp'), false);
+
+        $this->assertSame([
+            'announcements/gallery/actividad-1.webp',
+            'announcements/gallery/actividad-2.webp',
+        ], $announcement->fresh()->images);
+    }
+
     public function test_navigation_contains_all_requested_menu_sections(): void
     {
         Artisan::call('db:seed');
