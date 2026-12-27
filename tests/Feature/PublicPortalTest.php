@@ -96,7 +96,10 @@ class PublicPortalTest extends TestCase
         $this->get(route('public.announcements.show', ['slug' => $announcement->slug]))
             ->assertOk()
             ->assertSee(asset('storage/announcements/gallery/actividad-1.webp'), false)
-            ->assertSee(asset('storage/announcements/gallery/actividad-2.webp'), false);
+            ->assertSee(asset('storage/announcements/gallery/actividad-2.webp'), false)
+            ->assertSee('data-gallery-carousel', false)
+            ->assertSee('data-gallery-thumbnail', false)
+            ->assertSee('data-gallery-dialog', false);
 
         $this->assertSame([
             'announcements/gallery/actividad-1.webp',
